@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-221211-1309-AlhejjiKnillFractionalSchattenAlignment",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A_0,A_1,B_0,B_1$ be positive semidefinite operators on a common finite-dimensional complex inner product space. Write $\\lambda(X)$ for the eigenvalue list of a self-adjoint operator $X$, in decreasing order with multiplicities. Suppose that\n$$\n\\lambda(A_0)=\\lambda(B_0),\\qquad \\lambda(A_1)=\\lambda(B_1).\n$$\nFor every finite binary word $s=(s_1,\\ldots,s_k)$, define $\\Pi_s(A_0,A_1)=A_{s_1}\\cdots A_{s_k}$ and $\\Pi_s(B_0,B_1)=B_{s_1}\\cdots B_{s_k}$. The empty word gives the identity operator. Assume that for every such $s$ the trace $\\operatorname{tr}\\Pi_s(A_0,A_1)$ is real and\n$$\n\\operatorname{tr}\\Pi_s(A_0,A_1)\\ge \\left|\\operatorname{tr}\\Pi_s(B_0,B_1)\\right|.\n$$\nMust the inequality\n$$\n\\lVert A_0+A_1\\rVert_p\\ge \\lVert B_0+B_1\\rVert_p\n$$\nhold for every real $p\\in[1,\\infty)$? Here $\\lVert X\\rVert_p=(\\operatorname{tr}|X|^p)^{1/p}$ and $|X|=(X^*X)^{1/2}$.",
+          "title": "Alhejji and Knill’s question on ordered-word traces and non-integer Schatten norms",
+          "value": "The question asks whether the ordered-product trace comparison can extend the paper’s integer-order overlap argument to all real Schatten orders."
+        },
+        "zh": {
+          "statement": "设 $A_0,A_1,B_0,B_1$ 是同一个有限维复内积空间上的半正定算子。记 $\\lambda(X)$ 为自伴算子 $X$ 的特征值列，按非增顺序排列并计重数。假设\n$$\n\\lambda(A_0)=\\lambda(B_0),\\qquad \\lambda(A_1)=\\lambda(B_1)\n$$\n\n对每个有限二元词 $s=(s_1,\\ldots,s_k)$，定义 $\\Pi_s(A_0,A_1)=A_{s_1}\\cdots A_{s_k}$ 和 $\\Pi_s(B_0,B_1)=B_{s_1}\\cdots B_{s_k}$，空词的乘积为恒等算子。假设对每个这样的 $s$，迹 $\\operatorname{tr}\\Pi_s(A_0,A_1)$ 为实数，且\n$$\n\\operatorname{tr}\\Pi_s(A_0,A_1)\\ge \\left|\\operatorname{tr}\\Pi_s(B_0,B_1)\\right|\n$$\n\n是否对每个实数 $p\\in[1,\\infty)$ 都有\n$$\n\\lVert A_0+A_1\\rVert_p\\ge \\lVert B_0+B_1\\rVert_p\n$$\n\n这里 $\\lVert X\\rVert_p=(\\operatorname{tr}|X|^p)^{1/p}$，其中 $|X|=(X^*X)^{1/2}$。",
+          "title": "Alhejji 与 Knill 关于有序词的迹与非整数阶 Schatten 范数的问题",
+          "value": "本题检验有序乘积的迹比较能否把论文针对整数阶的重叠估计论证推广到所有实数阶 Schatten 范数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mohammad A. Alhejji",
+          "Emanuel Knill"
+        ],
+        "locator": "Section VI, item 1, “Schatten norms of non-integer order”, PDF p. 30. Section II defines the finite-dimensional complex setting and eigenvalue lists on p. 7 and the Schatten norm in Eq. (II.10) on pp. 11–12.",
+        "path": "README.md",
+        "prior_credit": "Alhejji and Knill posed the question in Section VI.1. Their Corollary IV.6 and Theorem IV.7 use ordered-product trace bounds for integer-order Schatten spin alignment.",
+        "revision": "ae8f5939b265c45e6866d985fdd5002478a2bd14",
+        "sha256": "2269a4fb63db3956ab325353d393fa8e455f5d97f6b37158cf4933be3dbca24c"
+      },
+      "state": "preparing",
+      "target_digest": "3cc27cc6fcd94f154662a58a8249349add23b599d6a27a7af79cf7920fc869fc"
+    }
+  }
 }
