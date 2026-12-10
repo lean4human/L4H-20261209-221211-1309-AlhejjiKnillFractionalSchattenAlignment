@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A_0,A_1,B_0,B_1$ be positive semidefinite operators on a common finite-dimensional complex inner product space.",
+      "id": "common_space_and_positivity",
+      "lean_fragment": "∀ (m : ℕ) (a₀ a₁ b₀ b₁ : Matrix (Fin m) (Fin m) ℂ),\n    a₀.PosSemidef → a₁.PosSemidef → b₀.PosSemidef → b₁.PosSemidef →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\lambda(X)$ for the eigenvalue list of a self-adjoint operator $X$, in decreasing order with multiplicities. Suppose that\n$$\n\\lambda(A_0)=\\lambda(B_0),\\qquad \\lambda(A_1)=\\lambda(B_1).\n$$",
+      "id": "matching_spectra",
+      "lean_fragment": "a₀.charpoly = b₀.charpoly → a₁.charpoly = b₁.charpoly →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every finite binary word $s=(s_1,\\ldots,s_k)$, define $\\Pi_s(A_0,A_1)=A_{s_1}\\cdots A_{s_k}$ and $\\Pi_s(B_0,B_1)=B_{s_1}\\cdots B_{s_k}$. The empty word gives the identity operator.",
+      "id": "ordered_products",
+      "lean_fragment": "def AlhejjiKnillSchattenAlignment.wordProduct {m : ℕ}\n    (A : Bool → Matrix (Fin m) (Fin m) ℂ) : List Bool → Matrix (Fin m) (Fin m) ℂ\n  | [] => 1\n  | b :: s => A b * wordProduct A s",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Assume that for every such $s$ the trace $\\operatorname{tr}\\Pi_s(A_0,A_1)$ is real and\n$$\n\\operatorname{tr}\\Pi_s(A_0,A_1)\\ge \\left|\\operatorname{tr}\\Pi_s(B_0,B_1)\\right|.\n$$",
+      "id": "every_word_trace",
+      "lean_fragment": "(∀ s : List Bool,\n      (AlhejjiKnillSchattenAlignment.wordProduct (fun b => if b then a₁ else a₀) s).trace.im = 0 ∧\n      ‖(AlhejjiKnillSchattenAlignment.wordProduct (fun b => if b then b₁ else b₀) s).trace‖ ≤\n        (AlhejjiKnillSchattenAlignment.wordProduct (fun b => if b then a₁ else a₀) s).trace.re) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $\\lVert X\\rVert_p=(\\operatorname{tr}|X|^p)^{1/p}$ and $|X|=(X^*X)^{1/2}$.",
+      "id": "schatten_norm",
+      "lean_fragment": "noncomputable def AlhejjiKnillSchattenAlignment.schattenNorm {d : Type*}\n    [Fintype d] [DecidableEq d] (A : Matrix d d ℂ) (p : ℝ) : ℝ :=\n  RCLike.re ((Matrix.isHermitian_mul_conjTranspose_self A.conjTranspose).cfc (· ^ (p / 2))).trace ^\n    (1 / p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must the inequality\n$$\n\\lVert A_0+A_1\\rVert_p\\ge \\lVert B_0+B_1\\rVert_p\n$$\nhold for every real $p\\in[1,\\infty)$?",
+      "id": "norm_comparison_at_all_real_orders",
+      "lean_fragment": "∀ p : ℝ, 1 ≤ p →\n      AlhejjiKnillSchattenAlignment.schattenNorm (b₀ + b₁) p ≤\n        AlhejjiKnillSchattenAlignment.schattenNorm (a₀ + a₁) p",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ae8f5939b265c45e6866d985fdd5002478a2bd14",
+  "reading": {
+    "en": {
+      "contribution": "The formal target expresses the proposed implication for complex matrices of arbitrary common finite size. It retains both equal-spectrum conditions and tests the trace comparison on every binary word before comparing the two sum norms.",
+      "credit": "Mohammad A. Alhejji and Emanuel Knill posed this question in Section VI.1 of arXiv:2307.06894v3. TrureTuring contributors later formalized a refutation by a diagonal example in dimension four at order three halves.",
+      "motivation": "The paper uses an overlap estimate to optimize integer-order Schatten norms in constrained spin alignment. Section VI.1 asks whether comparison of all ordered-product traces gives control at arbitrary real norm orders.",
+      "statement": "Let $A_0,A_1,B_0,B_1$ be positive semidefinite operators on a common finite-dimensional complex inner product space. Write $\\lambda(X)$ for the eigenvalue list of a self-adjoint operator $X$, in decreasing order with multiplicities. Suppose that\n$$\n\\lambda(A_0)=\\lambda(B_0),\\qquad \\lambda(A_1)=\\lambda(B_1).\n$$\nFor every finite binary word $s=(s_1,\\ldots,s_k)$, define $\\Pi_s(A_0,A_1)=A_{s_1}\\cdots A_{s_k}$ and $\\Pi_s(B_0,B_1)=B_{s_1}\\cdots B_{s_k}$. The empty word gives the identity operator. Assume that for every such $s$ the trace $\\operatorname{tr}\\Pi_s(A_0,A_1)$ is real and\n$$\n\\operatorname{tr}\\Pi_s(A_0,A_1)\\ge \\left|\\operatorname{tr}\\Pi_s(B_0,B_1)\\right|.\n$$\nMust the inequality\n$$\n\\lVert A_0+A_1\\rVert_p\\ge \\lVert B_0+B_1\\rVert_p\n$$\nhold for every real $p\\in[1,\\infty)$? Here $\\lVert X\\rVert_p=(\\operatorname{tr}|X|^p)^{1/p}$ and $|X|=(X^*X)^{1/2}$.",
+      "title": "Alhejji and Knill’s question on ordered-word traces and non-integer Schatten norms"
+    },
+    "zh": {
+      "contribution": "形式化目标保留任意共同有限维上的四个复半正定算子、两组逐对谱相等以及所有有限二元词的迹条件，据此询问两个算子和的 Schatten 范数比较。",
+      "credit": "Mohammad A. Alhejji 和 Emanuel Knill 在 arXiv:2307.06894v3 第 VI 节第 1 项提出此问。TrureTuring 贡献者此后用四阶对角矩阵在二分之三阶形式化否证该蕴含式。",
+      "motivation": "论文用重叠估计处理受约束自旋对齐问题中的整数阶 Schatten 范数。第 VI 节第 1 项追问所有有序乘积的迹比较能否控制任意实数阶的范数。",
+      "statement": "设 $A_0,A_1,B_0,B_1$ 是同一个有限维复内积空间上的半正定算子。记 $\\lambda(X)$ 为自伴算子 $X$ 的特征值列，按非增顺序排列并计重数。假设\n$$\n\\lambda(A_0)=\\lambda(B_0),\\qquad \\lambda(A_1)=\\lambda(B_1)\n$$\n\n对每个有限二元词 $s=(s_1,\\ldots,s_k)$，定义 $\\Pi_s(A_0,A_1)=A_{s_1}\\cdots A_{s_k}$ 和 $\\Pi_s(B_0,B_1)=B_{s_1}\\cdots B_{s_k}$，空词的乘积为恒等算子。假设对每个这样的 $s$，迹 $\\operatorname{tr}\\Pi_s(A_0,A_1)$ 为实数，且\n$$\n\\operatorname{tr}\\Pi_s(A_0,A_1)\\ge \\left|\\operatorname{tr}\\Pi_s(B_0,B_1)\\right|\n$$\n\n是否对每个实数 $p\\in[1,\\infty)$ 都有\n$$\n\\lVert A_0+A_1\\rVert_p\\ge \\lVert B_0+B_1\\rVert_p\n$$\n\n这里 $\\lVert X\\rVert_p=(\\operatorname{tr}|X|^p)^{1/p}$，其中 $|X|=(X^*X)^{1/2}$。",
+      "title": "Alhejji 与 Knill 关于有序词的迹与非整数阶 Schatten 范数的问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-221211-1309-AlhejjiKnillFractionalSchattenAlignment",
+  "review_scope": {
+    "boundary_cases": "The empty word gives the identity and trace equal to the common dimension. Dimension zero gives equality of zero norms. The exponent one is included, while the interval has no infinite exponent.",
+    "correspondence": {
+      "conclusion": "For every real order at least one, the target requires the B-sum Schatten norm to be no greater than the A-sum Schatten norm.",
+      "correspondence": "In an orthonormal basis, characteristic polynomials encode the ordered Hermitian spectra and the real-part inequality encodes exactly the order of the source trace inequality.",
+      "definitions": "Ordered spectra count multiplicities. List recursion computes the ordered products, and functional calculus of the Gram matrix computes the power in Equation (II.10).",
+      "hypotheses": "The target fixes a common size, assumes all four matrices are positive semidefinite and imposes both matching spectra and the realness and modulus bound for every word.",
+      "reviewer": "site-review-SFksJAKTgvSP8yt4FLiGUN6q_-eB7y91i64u0Ayaw_s",
+      "scope": "The target concerns the general two-pair operator implication in Section VI.1. The constrained spin-alignment extension mentioned after Theorem IV.7 and the other questions in Section VI have their own hypotheses.",
+      "source_statement": "The frozen README records the universal implication asked in Section VI.1, PDF page 30, with the finite-dimensional and Schatten conventions from Section II."
+    },
+    "dependencies": "The target imports Mathlib alone. The review uses the finite-dimensional spectral theorem and the Gram-matrix functional calculus to identify the formal definitions with those of the paper.",
+    "domains": "The matrix entries are complex, the common dimension is natural, the words are finite Boolean lists and the exponent is real with lower bound one.",
+    "nonvacuity": "Choosing four identity matrices in any positive dimension meets the semidefinite, spectral and all-word premises. The archived dimension-four example also meets all premises and exhibits strict reversal at order three halves.",
+    "preparer": "site-publication-ae8f5939b265c45e6866d985fdd5002478a2bd14",
+    "reviewer": "site-review-SFksJAKTgvSP8yt4FLiGUN6q_-eB7y91i64u0Ayaw_s",
+    "source_sha256": "2269a4fb63db3956ab325353d393fa8e455f5d97f6b37158cf4933be3dbca24c",
+    "target_digest": "3cc27cc6fcd94f154662a58a8249349add23b599d6a27a7af79cf7920fc869fc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mohammad A. Alhejji",
+      "Emanuel Knill"
+    ],
+    "locator": "Section VI, item 1, “Schatten norms of non-integer order”, PDF p. 30. Section II defines the finite-dimensional complex setting and eigenvalue lists on p. 7 and the Schatten norm in Eq. (II.10) on pp. 11–12.",
+    "path": "README.md",
+    "prior_credit": "Alhejji and Knill posed the question in Section VI.1. Their Corollary IV.6 and Theorem IV.7 use ordered-product trace bounds for integer-order Schatten spin alignment.",
+    "revision": "ae8f5939b265c45e6866d985fdd5002478a2bd14",
+    "sha256": "2269a4fb63db3956ab325353d393fa8e455f5d97f6b37158cf4933be3dbca24c"
+  },
+  "source_digest": "2269a4fb63db3956ab325353d393fa8e455f5d97f6b37158cf4933be3dbca24c",
+  "sources": {
+    "README.md": {
+      "sha256": "2269a4fb63db3956ab325353d393fa8e455f5d97f6b37158cf4933be3dbca24c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped ComplexOrder MatrixOrder\n\n/-- Multiply the factors in the order of the letters, with the identity for the empty word. -/\ndef AlhejjiKnillSchattenAlignment.wordProduct {m : ℕ}\n    (A : Bool → Matrix (Fin m) (Fin m) ℂ) : List Bool → Matrix (Fin m) (Fin m) ℂ\n  | [] => 1\n  | b :: s => A b * wordProduct A s\n\n/-- The Schatten p-norm via the continuous functional calculus of the Gram matrix. -/\nnoncomputable def AlhejjiKnillSchattenAlignment.schattenNorm {d : Type*}\n    [Fintype d] [DecidableEq d] (A : Matrix d d ℂ) (p : ℝ) : ℝ :=\n  RCLike.re ((Matrix.isHermitian_mul_conjTranspose_self A.conjTranspose).cfc (· ^ (p / 2))).trace ^\n    (1 / p)\n\n/-- Alhejji and Knill, arXiv:2307.06894v3, Section VI, item 1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (m : ℕ) (a₀ a₁ b₀ b₁ : Matrix (Fin m) (Fin m) ℂ),\n    a₀.PosSemidef → a₁.PosSemidef → b₀.PosSemidef → b₁.PosSemidef →\n    a₀.charpoly = b₀.charpoly → a₁.charpoly = b₁.charpoly →\n    (∀ s : List Bool,\n      (AlhejjiKnillSchattenAlignment.wordProduct (fun b => if b then a₁ else a₀) s).trace.im = 0 ∧\n      ‖(AlhejjiKnillSchattenAlignment.wordProduct (fun b => if b then b₁ else b₀) s).trace‖ ≤\n        (AlhejjiKnillSchattenAlignment.wordProduct (fun b => if b then a₁ else a₀) s).trace.re) →\n    ∀ p : ℝ, 1 ≤ p →\n      AlhejjiKnillSchattenAlignment.schattenNorm (b₀ + b₁) p ≤\n        AlhejjiKnillSchattenAlignment.schattenNorm (a₀ + a₁) p\n",
+    "state": "preparing",
+    "target_digest": "3cc27cc6fcd94f154662a58a8249349add23b599d6a27a7af79cf7920fc869fc"
+  },
+  "target_id": "proposition"
+}
