@@ -24,6 +24,30 @@
           "value": "本题检验有序乘积的迹比较能否把论文针对整数阶的重叠估计论证推广到所有实数阶 Schatten 范数。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty word gives the identity and trace equal to the common dimension. Dimension zero gives equality of zero norms. The exponent one is included, while the interval has no infinite exponent.",
+        "correspondence": {
+          "conclusion": "For every real order at least one, the target requires the B-sum Schatten norm to be no greater than the A-sum Schatten norm.",
+          "correspondence": "In an orthonormal basis, characteristic polynomials encode the ordered Hermitian spectra and the real-part inequality encodes exactly the order of the source trace inequality.",
+          "definitions": "Ordered spectra count multiplicities. List recursion computes the ordered products, and functional calculus of the Gram matrix computes the power in Equation (II.10).",
+          "hypotheses": "The target fixes a common size, assumes all four matrices are positive semidefinite and imposes both matching spectra and the realness and modulus bound for every word.",
+          "reviewer": "site-review-SFksJAKTgvSP8yt4FLiGUN6q_-eB7y91i64u0Ayaw_s",
+          "scope": "The target concerns the general two-pair operator implication in Section VI.1. The constrained spin-alignment extension mentioned after Theorem IV.7 and the other questions in Section VI have their own hypotheses.",
+          "source_statement": "The frozen README records the universal implication asked in Section VI.1, PDF page 30, with the finite-dimensional and Schatten conventions from Section II."
+        },
+        "dependencies": "The target imports Mathlib alone. The review uses the finite-dimensional spectral theorem and the Gram-matrix functional calculus to identify the formal definitions with those of the paper.",
+        "domains": "The matrix entries are complex, the common dimension is natural, the words are finite Boolean lists and the exponent is real with lower bound one.",
+        "evidence": {
+          "audit_sha256": "ee29d5b70397473c767c1234ec71285c974d1d69901ed4c256eee0ee4e4e7e5a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "616ea9ed161c6ded0f56f1ff6be0d84e0289c59ff4c88c47a2cbd7d8bf7b241c"
+        },
+        "nonvacuity": "Choosing four identity matrices in any positive dimension meets the semidefinite, spectral and all-word premises. The archived dimension-four example also meets all premises and exhibits strict reversal at order three halves.",
+        "preparer": "site-publication-ae8f5939b265c45e6866d985fdd5002478a2bd14",
+        "reviewer": "site-review-SFksJAKTgvSP8yt4FLiGUN6q_-eB7y91i64u0Ayaw_s",
+        "source_sha256": "2269a4fb63db3956ab325353d393fa8e455f5d97f6b37158cf4933be3dbca24c",
+        "target_digest": "3cc27cc6fcd94f154662a58a8249349add23b599d6a27a7af79cf7920fc869fc"
+      },
       "source": {
         "authors": [
           "Mohammad A. Alhejji",
@@ -35,7 +59,7 @@
         "revision": "ae8f5939b265c45e6866d985fdd5002478a2bd14",
         "sha256": "2269a4fb63db3956ab325353d393fa8e455f5d97f6b37158cf4933be3dbca24c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3cc27cc6fcd94f154662a58a8249349add23b599d6a27a7af79cf7920fc869fc"
     }
   }
