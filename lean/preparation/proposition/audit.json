@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The assumption permits singular positive semidefinite matrices. The dimension-zero case has zero traces and both norms zero.",
+      "clause": "common_space_and_positivity",
+      "conclusion": "The target asks for a comparison on every such quadruple that also meets the two spectral and all-word conditions.",
+      "definitions": "An orthonormal basis identifies operators on the common complex inner product space with the displayed square matrices.",
+      "dependencies": "This correspondence uses the finite-dimensional spectral setting of Section II and Mathlib matrix positivity.",
+      "hypotheses": "Each of the four PosSemidef hypotheses enforces Hermitian symmetry and a nonnegative quadratic form.",
+      "nonvacuity": "Taking all four matrices to be the identity in a positive dimension satisfies every premise.",
+      "quantifiers": "The target ranges over one natural dimension and all quadruples of complex matrices of that common size.",
+      "scope_and_credit": "Alhejji and Knill state the positive semidefinite operator question in Section VI.1 of arXiv:2307.06894v3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated eigenvalues and zero eigenvalues are counted with multiplicity. In dimension zero both characteristic polynomials are one.",
+      "clause": "matching_spectra",
+      "conclusion": "The target retains both equalities as premises for the norm comparison and allows different eigenbases.",
+      "definitions": "The real eigenvalues of each Hermitian matrix, counted with multiplicity, are the roots of its complex characteristic polynomial.",
+      "dependencies": "The finite-dimensional Hermitian spectral theorem and the monic characteristic polynomial justify the equivalence.",
+      "hypotheses": "The equalities pair A zero with B zero and A one with B one, as in the frozen displayed formula.",
+      "nonvacuity": "Any identical A and B pairs of positive semidefinite matrices satisfy the two spectral equalities.",
+      "quantifiers": "The two pairwise equalities are required simultaneously for each universally quantified quadruple.",
+      "scope_and_credit": "The eigenvalue convention is in Sections I and II and both pairings belong to the authors’ Section VI.1 question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty word returns the identity. The one-letter word returns exactly the indicated input matrix.",
+      "clause": "ordered_products",
+      "conclusion": "Applying the recursion to the A pair and B pair gives the two ordered products used in the trace hypothesis.",
+      "definitions": "False denotes zero and true denotes one. Each recursion step places the indicated matrix to the left of the tail product.",
+      "dependencies": "List recursion and matrix multiplication give the paper’s finite product in increasing letter position.",
+      "hypotheses": "The word-product definition is total for arbitrary input matrices and preserves the original order of the factors.",
+      "nonvacuity": "The domain contains words of every finite length and contains both orders of the two distinct letters.",
+      "quantifiers": "The recursion is defined on every finite Boolean list and has the common matrix size as an implicit parameter.",
+      "scope_and_credit": "Section VI.1 gives both products over all finite binary strings, including the empty string by the empty-product convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty word has trace equal to the common dimension in both pairs. Words with either letter omitted are allowed.",
+      "clause": "every_word_trace",
+      "conclusion": "The Lean inequality places the B modulus below the A real part, exactly the direction of the displayed assumption.",
+      "definitions": "The A trace has zero imaginary part and is represented by its real part in the comparison with the B trace modulus.",
+      "dependencies": "The use of real and imaginary parts makes the real-valued order in Section VI.1 explicit for complex traces.",
+      "hypotheses": "The hypothesis imposes one weak inequality for each common word and applies the complex norm to the B trace.",
+      "nonvacuity": "Four identity matrices in a common positive dimension make the comparison an equality for every word.",
+      "quantifiers": "The conjunction is required for each Boolean list. There is no bound on list length.",
+      "scope_and_credit": "This is the all-word hypothesis in Section VI.1. The overlap bound in Corollary IV.6 supplies the authors’ motivation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At p equal to one the expression gives the trace norm, and a zero eigenvalue contributes zero for every allowed p.",
+      "clause": "schatten_norm",
+      "conclusion": "The real part of that trace, raised to one over p, gives the Schatten p-norm in Equation (II.10).",
+      "definitions": "The Hermitian functional calculus applies the real power p over two to the Gram matrix X adjoint times X.",
+      "dependencies": "The correspondence follows from the positive square root and the spectral functional calculus for Hermitian matrices.",
+      "hypotheses": "The Gram matrix is positive semidefinite. For p at least one its powered eigenvalues are nonnegative and its trace is real.",
+      "nonvacuity": "On the nonzero identity in positive dimension, the definition gives the dimension raised to one over p.",
+      "quantifiers": "The auxiliary function is defined for square complex matrices and real exponents, and the proposition uses it for p at least one.",
+      "scope_and_credit": "Equation (II.10) and the start of PDF page 12 give this definition. The Lean target uses Mathlib functional calculus.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The closed lower endpoint p equal to one is included, as are finite integer and fractional orders. The operator norm at infinity lies outside the interval.",
+      "clause": "norm_comparison_at_all_real_orders",
+      "conclusion": "The Lean comparison puts the B-sum norm below the A-sum norm. Negation of this universal implication answers the authors’ question in the negative.",
+      "definitions": "The arguments of the two norms are the sums within the A and B pairs and both are evaluated at the same real p.",
+      "dependencies": "The frozen proposition uses the two helpers for ordered products and Schatten norms and depends on Mathlib alone.",
+      "hypotheses": "The implication uses all four positivity hypotheses, both spectral equalities and the entire word-trace premise.",
+      "nonvacuity": "Identity matrices give equality throughout. The pinned separate refutation instantiates the premises in dimension four at p equal to three halves.",
+      "quantifiers": "After fixing a quadruple that meets the hypotheses, the conclusion ranges over every real p with one less than or equal to p.",
+      "scope_and_credit": "The universal question is due to Alhejji and Knill. The independently attributed TrureTuring result is its refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "616ea9ed161c6ded0f56f1ff6be0d84e0289c59ff4c88c47a2cbd7d8bf7b241c",
+  "repository": "lean4human/L4H-20261209-221211-1309-AlhejjiKnillFractionalSchattenAlignment",
+  "reviewer_operation": "site-review-SFksJAKTgvSP8yt4FLiGUN6q_-eB7y91i64u0Ayaw_s",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README and Target cover the entire universal implication in Section VI.1. The fixed matrix size is shared by the four positive semidefinite operators. The two spectrum equalities, both ordered products, reality of the A trace, modulus of the B trace, and the word quantifier appear before the conclusion for every real p at least one. The Schatten definition agrees with Equation (II.10). The authors state a conditional application to spin alignment after the question, and the frozen target preserves the question itself.",
+  "source_digest": "2269a4fb63db3956ab325353d393fa8e455f5d97f6b37158cf4933be3dbca24c",
+  "target_id": "proposition"
+}
